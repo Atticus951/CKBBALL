@@ -15,6 +15,7 @@
   --text-white: #fff;
   --text-cream: #f5e9d0;
   --radius: 14px;
+  --gold: #ffd700;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; overflow: hidden; font-family: 'Barlow Condensed', sans-serif; background: #0d0d0d; color: var(--text-white); }
@@ -29,59 +30,64 @@ html, body { height: 100%; overflow: hidden; font-family: 'Barlow Condensed', sa
 .court-markings { position: absolute; inset: 0; pointer-events: none; }
 .court-markings svg { width: 100%; height: 100%; }
 
-/* ── WATERMARK (3× = 1.74rem) ── */
-.watermark {
-  position: fixed; bottom: 12px; left: 14px;
-  font-family: 'Barlow', sans-serif; font-style: italic;
-  font-size: 1.05rem;
-  color: rgba(255,255,255,0.45);
-  pointer-events: none; z-index: 999; letter-spacing: 0.03em;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
-}
+/* ── WATERMARK ── */
+.watermark { position: fixed; bottom: 12px; left: 14px; font-family: 'Barlow', sans-serif; font-style: italic; font-size: 1.05rem; color: rgba(255,255,255,0.45); pointer-events: none; z-index: 999; letter-spacing: 0.03em; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
 .watermark .ckb { color: #e03030; font-weight: 700; }
 
-/* ── SOUND TOGGLE — fixed top-right on all screens ── */
-.sound-btn {
-  position: fixed; top: 14px; right: 14px;
-  z-index: 1000;
-  background: rgba(0,0,0,0.55);
-  border: 2px solid rgba(255,255,255,0.22);
-  border-radius: 50px;
-  padding: 7px 14px;
-  font-family: 'Bebas Neue', cursive;
-  font-size: 1rem;
-  letter-spacing: 0.1em;
-  color: rgba(255,255,255,0.8);
-  cursor: pointer;
-  backdrop-filter: blur(6px);
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
-  display: flex; align-items: center; gap: 6px;
-  user-select: none;
-}
+/* ── SOUND TOGGLE ── */
+.sound-btn { position: fixed; top: 14px; right: 14px; z-index: 1000; background: rgba(0,0,0,0.55); border: 2px solid rgba(255,255,255,0.22); border-radius: 50px; padding: 7px 14px; font-family: 'Bebas Neue', cursive; font-size: 1rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.8); cursor: pointer; backdrop-filter: blur(6px); transition: background 0.15s, border-color 0.15s, color 0.15s; display: flex; align-items: center; gap: 6px; user-select: none; }
 .sound-btn:hover { background: rgba(0,0,0,0.78); border-color: var(--orange-light); color: white; }
 .sound-btn.muted { border-color: rgba(255,80,80,0.5); color: rgba(255,120,120,0.7); }
 .sound-icon { font-size: 1.1rem; line-height: 1; }
 
-/* ══ HOME ══ */
+/* ════════════════════
+   HOME SCREEN
+════════════════════ */
 #home { justify-content: flex-start; }
-.home-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; overflow-y: auto; padding: 18px 16px 80px; gap: 13px; }
-.hoop-svg-wrap { width: 108px; }
-.main-title { font-family: 'Bebas Neue', cursive; font-size: clamp(2.6rem, 10.5vw, 4.4rem); letter-spacing: 0.06em; line-height: 0.9; text-align: center; color: var(--text-white); text-shadow: 0 4px 0 var(--black), 0 0 40px rgba(244,115,41,0.5); -webkit-text-stroke: 1px rgba(0,0,0,0.3); }
+.home-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; overflow-y: auto; padding: 16px 16px 80px; gap: 12px; }
+.hoop-svg-wrap { width: 100px; }
+.main-title { font-family: 'Bebas Neue', cursive; font-size: clamp(2.5rem, 10vw, 4.2rem); letter-spacing: 0.06em; line-height: 0.9; text-align: center; color: var(--text-white); text-shadow: 0 4px 0 var(--black), 0 0 40px rgba(244,115,41,0.5); -webkit-text-stroke: 1px rgba(0,0,0,0.3); }
 .main-title span { color: var(--orange-light); }
-.subtitle { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-cream); opacity: 0.85; background: rgba(0,0,0,0.35); padding: 4px 14px; border-radius: 4px; }
-.pick-label { font-size: 0.7rem; font-weight: 900; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-cream); background: rgba(0,0,0,0.5); padding: 4px 14px; border-radius: 4px; }
+.subtitle { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-cream); opacity: 0.85; background: rgba(0,0,0,0.35); padding: 4px 14px; border-radius: 4px; }
 
-/* Basketball grid */
-.bb-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; width: 100%; max-width: 470px; }
+/* Mode selector */
+.mode-label { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-cream); background: rgba(0,0,0,0.5); padding: 4px 14px; border-radius: 4px; }
+.mode-cards { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 440px; }
+
+.mode-card {
+  background: rgba(0,0,0,0.6);
+  border: 2px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s, transform 0.15s;
+  backdrop-filter: blur(6px);
+  display: flex; align-items: center; gap: 14px;
+  user-select: none;
+}
+.mode-card:hover { transform: translateY(-2px); border-color: var(--orange-light); background: rgba(0,0,0,0.75); }
+.mode-card.selected { border-color: var(--gold); background: rgba(20,12,0,0.8); box-shadow: 0 0 20px rgba(255,215,0,0.3); }
+.mode-icon { font-size: 2rem; flex-shrink: 0; width: 42px; text-align: center; }
+.mode-info { flex: 1; }
+.mode-name { font-family: 'Bebas Neue', cursive; font-size: 1.35rem; letter-spacing: 0.1em; color: white; line-height: 1; }
+.mode-name .mode-badge { font-size: 0.65rem; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-left: 6px; vertical-align: middle; }
+.mode-desc { font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.58); margin-top: 3px; line-height: 1.3; }
+.mode-card.selected .mode-desc { color: rgba(255,230,150,0.85); }
+
+/* Practice number grid (shown when Practice mode selected) */
+.practice-section { width: 100%; max-width: 440px; display: none; flex-direction: column; gap: 8px; align-items: center; }
+.practice-section.visible { display: flex; }
+.pick-label { font-size: 0.68rem; font-weight: 900; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text-cream); background: rgba(0,0,0,0.5); padding: 4px 14px; border-radius: 4px; }
+.bb-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; width: 100%; }
 .bb-btn { position: relative; width: 100%; aspect-ratio: 1; background: none; border: none; cursor: pointer; padding: 0; transition: transform 0.15s, filter 0.2s; }
 .bb-btn:hover { transform: scale(1.13) rotate(-4deg); }
 .bb-btn:active { transform: scale(0.94); }
 .bb-btn svg { width: 100%; height: 100%; display: block; }
-.bb-btn .bb-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', cursive; font-size: clamp(0.82rem, 3vw, 1.2rem); color: rgba(0,0,0,0.65); pointer-events: none; text-shadow: 0 1px 0 rgba(255,255,255,0.3); line-height: 1; padding-top: 2px; }
+.bb-btn .bb-num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', cursive; font-size: clamp(0.78rem, 2.8vw, 1.15rem); color: rgba(0,0,0,0.65); pointer-events: none; text-shadow: 0 1px 0 rgba(255,255,255,0.3); line-height: 1; padding-top: 2px; }
 .bb-btn.selected { transform: scale(1.18); animation: pulse-glow 1.5s ease-in-out infinite; }
 @keyframes pulse-glow {
-  0%,100% { filter: drop-shadow(0 0 5px rgba(255,230,100,1)) drop-shadow(0 0 12px rgba(255,190,50,0.95)) drop-shadow(0 0 26px rgba(255,150,20,0.75)) drop-shadow(0 0 40px rgba(255,120,0,0.4)); }
-  50%      { filter: drop-shadow(0 0 9px rgba(255,245,150,1)) drop-shadow(0 0 20px rgba(255,210,80,1)) drop-shadow(0 0 40px rgba(255,170,30,0.9)) drop-shadow(0 0 60px rgba(255,130,0,0.5)); }
+  0%,100% { filter: drop-shadow(0 0 5px rgba(255,230,100,1)) drop-shadow(0 0 12px rgba(255,190,50,0.95)) drop-shadow(0 0 26px rgba(255,150,20,0.75)); }
+  50%      { filter: drop-shadow(0 0 9px rgba(255,245,150,1)) drop-shadow(0 0 20px rgba(255,210,80,1)) drop-shadow(0 0 40px rgba(255,170,30,0.9)); }
 }
 .bb-btn.selected .bb-num { color: rgba(0,0,0,0.82); font-weight: 900; }
 
@@ -91,58 +97,34 @@ html, body { height: 100%; overflow: hidden; font-family: 'Barlow Condensed', sa
 .start-btn.ready:hover { transform: translateY(-3px); box-shadow: 0 9px 0 var(--orange-dark), 0 14px 30px rgba(244,115,41,0.5); }
 .start-btn.ready:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--orange-dark); }
 
-/* ══ GAME — fills 75% height with the Q+scoreboard block ══ */
+/* ════════════════════
+   GAME SCREEN
+════════════════════ */
 #game { justify-content: flex-start; }
+.game-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; padding: 10px 14px 12px; gap: 0; overflow: hidden; }
+.game-hoop { width: 68px; flex-shrink: 0; margin-bottom: 5px; }
 
-.game-content {
-  position: relative; z-index: 2;
-  display: flex; flex-direction: column; align-items: center;
-  width: 100%; height: 100%;
-  padding: 10px 14px 12px;
-  gap: 0;
-  overflow: hidden;
-}
+/* Mode indicator bar */
+.mode-indicator { font-family: 'Bebas Neue', cursive; font-size: 0.85rem; letter-spacing: 0.18em; color: rgba(255,255,255,0.5); background: rgba(0,0,0,0.45); padding: 3px 14px; border-radius: 20px; flex-shrink: 0; margin-bottom: 5px; }
+.mode-indicator .mi-accent { color: var(--gold); }
 
-/* Hoop stays small at the top */
-.game-hoop { width: 70px; flex-shrink: 0; margin-bottom: 6px; }
+.game-panel { flex: 1; width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 8px; min-height: 0; height: 75vh; max-height: 75vh; overflow: hidden; }
 
-/* The big 75%-height panel containing question + answers + try-again + scoreboard */
-.game-panel {
-  flex: 1;
-  width: 100%;
-  max-width: 420px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  /* force it to be 75% of viewport height */
-  min-height: 0;
-  height: 75vh;
-  max-height: 75vh;
-  overflow: hidden;
-}
-
-/* Question card — grows to fill available space */
-.question-card {
-  background: rgba(0,0,0,0.76);
-  border: 2px solid rgba(255,255,255,0.12);
-  border-radius: var(--radius);
-  padding: 20px 28px 16px;
-  text-align: center;
-  width: 100%;
-  backdrop-filter: blur(4px);
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex; flex-direction: column; justify-content: center; align-items: center;
-  position: relative; overflow: hidden;
-}
+.question-card { background: rgba(0,0,0,0.76); border: 2px solid rgba(255,255,255,0.12); border-radius: var(--radius); padding: 20px 28px 16px; text-align: center; width: 100%; backdrop-filter: blur(4px); flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; overflow: hidden; }
 .question-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--orange), var(--orange-light), var(--orange)); }
-.q-label { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+.q-label { font-size: 0.7rem; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 6px; }
 .question-eq { font-family: 'Bebas Neue', cursive; font-size: clamp(2.8rem, 12vw, 5rem); letter-spacing: 0.06em; line-height: 1; color: white; }
 .question-eq .q-num     { color: var(--orange-light); }
 .question-eq .q-mult    { color: rgba(255,255,255,0.42); font-size: 0.7em; }
 .question-eq .q-unknown { color: #4fc3f7; }
 
-/* Answer buttons — fixed height */
+/* Champ progress dots */
+.champ-progress { display: flex; gap: 5px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+.cp-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); transition: background 0.2s; }
+.cp-dot.done-right { background: #3de88a; border-color: #3de88a; }
+.cp-dot.done-wrong  { background: #ff4458; border-color: #ff4458; }
+.cp-dot.active { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 6px rgba(255,215,0,0.7); }
+
 .answer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; flex-shrink: 0; }
 .ans-btn { background: rgba(0,0,0,0.7); border: 2px solid rgba(255,255,255,0.15); border-radius: var(--radius); padding: 16px 10px; font-family: 'Bebas Neue', cursive; font-size: 2rem; letter-spacing: 0.08em; color: white; cursor: pointer; transition: transform 0.12s, border-color 0.12s, background 0.12s, box-shadow 0.12s; backdrop-filter: blur(4px); }
 .ans-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--orange); box-shadow: 0 6px 20px rgba(244,115,41,0.3); }
@@ -151,7 +133,6 @@ html, body { height: 100%; overflow: hidden; font-family: 'Barlow Condensed', sa
 .ans-btn.wrong   { background: rgba(200,0,30,0.3); border-color: #ff4458; color: #ff4458; }
 .ans-btn:disabled { cursor: default; }
 
-/* Try again box */
 .try-again-box { background: rgba(0,0,0,0.82); border: 2px solid var(--orange); border-radius: var(--radius); padding: 11px 18px; text-align: center; width: 100%; backdrop-filter: blur(6px); display: none; flex-shrink: 0; }
 .try-again-box.visible { display: block; }
 .try-again-text { font-size: 0.9rem; font-weight: 700; color: rgba(255,255,255,0.8); margin-bottom: 9px; }
@@ -176,6 +157,7 @@ html, body { height: 100%; overflow: hidden; font-family: 'Barlow Condensed', sa
 .scoreboard-inner { background: #111; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.6); }
 .sb-header { background: #1a1a1a; padding: 3px 10px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.08); }
 .sb-logo { font-family: 'Bebas Neue', cursive; font-size: 0.7rem; letter-spacing: 0.2em; color: rgba(255,255,255,0.38); }
+.sb-mode-tag { font-family: 'Bebas Neue', cursive; font-size: 0.7rem; letter-spacing: 0.15em; color: var(--gold); }
 .sb-live { display: flex; align-items: center; gap: 5px; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.15em; color: #f43; }
 .sb-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #f43; animation: blink 1s ease infinite; }
 @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
@@ -194,58 +176,78 @@ html, body { height: 100%; overflow: hidden; font-family: 'Barlow Condensed', sa
 .away .sb-score { color: #ff3b4a; }
 .sb-divider { width: 1px; background: rgba(255,255,255,0.1); margin: 6px 0; }
 
-/* Go Home button */
 .go-home-btn { background: rgba(0,0,0,0.55); border: 2px solid rgba(255,255,255,0.18); border-radius: 6px; font-family: 'Bebas Neue', cursive; font-size: 0.92rem; letter-spacing: 0.14em; color: rgba(255,255,255,0.52); padding: 7px 20px; cursor: pointer; transition: color 0.15s, border-color 0.15s, background 0.15s; flex-shrink: 0; backdrop-filter: blur(4px); margin-top: 4px; }
 .go-home-btn::before { content: '🏠  '; }
 .go-home-btn:hover { color: white; border-color: var(--orange-light); background: rgba(0,0,0,0.75); }
 
-/* ══ WIN ══ */
+/* ════════════════════
+   WIN / RESULT SCREEN
+════════════════════ */
 #win { justify-content: center; align-items: center; }
-.win-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; padding: 24px; }
-.win-hoop { width: 118px; }
-.win-title { font-family: 'Bebas Neue', cursive; font-size: clamp(2.7rem, 12vw, 4.8rem); letter-spacing: 0.08em; line-height: 0.95; color: var(--orange-light); text-shadow: 0 6px 0 var(--orange-dark), 0 0 60px rgba(244,115,41,0.6); }
-.win-sub { font-size: 1rem; font-weight: 700; letter-spacing: 0.05em; color: var(--text-cream); opacity: 0.88; }
+.win-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 15px; text-align: center; padding: 24px; width: 100%; max-width: 420px; }
+
+.win-hoop { width: 110px; }
+
+.win-title { font-family: 'Bebas Neue', cursive; font-size: clamp(2.4rem, 11vw, 4.4rem); letter-spacing: 0.08em; line-height: 0.95; }
+.win-title.champ { color: var(--gold); text-shadow: 0 6px 0 #a07800, 0 0 60px rgba(255,215,0,0.5); }
+.win-title.practice-done { color: var(--orange-light); text-shadow: 0 6px 0 var(--orange-dark), 0 0 60px rgba(244,115,41,0.6); }
+.win-title.back-to-court { color: #ff6b6b; text-shadow: 0 6px 0 #8b0000, 0 0 40px rgba(255,50,50,0.4); }
+
+.win-sub { font-size: 1rem; font-weight: 700; letter-spacing: 0.04em; color: var(--text-cream); opacity: 0.9; max-width: 300px; line-height: 1.35; }
+
 .win-final-score { background: rgba(0,0,0,0.6); border: 2px solid var(--orange); border-radius: 10px; padding: 13px 30px; backdrop-filter: blur(6px); }
+.win-final-score.champ-border { border-color: var(--gold); box-shadow: 0 0 20px rgba(255,215,0,0.3); }
 .wfs-label { font-size: 0.6rem; font-weight: 900; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.38); margin-bottom: 4px; }
 .wfs-nums { font-family: 'Bebas Neue', cursive; font-size: 2.7rem; letter-spacing: 0.1em; color: white; }
 .wfs-correct { color: #3de88a; }
 .wfs-wrong   { color: #ff4458; }
 .wfs-sep     { color: rgba(255,255,255,0.28); }
+
+/* Champ number result (championship mode) */
+.champ-result-scroll { width: 100%; max-height: 120px; overflow-y: auto; }
+.champ-num-results { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.cnr-chip { font-family: 'Bebas Neue', cursive; font-size: 0.85rem; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.08em; }
+.cnr-chip.perfect { background: rgba(61,232,138,0.2); color: #3de88a; border: 1px solid #3de88a44; }
+.cnr-chip.missed  { background: rgba(255,68,88,0.2); color: #ff7080; border: 1px solid #ff445844; }
+
 .again-btn { background: var(--orange); color: white; border: none; border-radius: 6px; font-family: 'Bebas Neue', cursive; font-size: 1.6rem; letter-spacing: 0.12em; padding: 12px 44px; cursor: pointer; box-shadow: 0 6px 0 var(--orange-dark), 0 12px 30px rgba(244,115,41,0.4); transition: transform 0.1s, box-shadow 0.1s; }
 .again-btn:hover { transform: translateY(-3px); box-shadow: 0 9px 0 var(--orange-dark), 0 16px 30px rgba(244,115,41,0.5); }
 .again-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--orange-dark); }
 
+/* Floating balls */
 .floating-balls { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .float-ball { position: absolute; border-radius: 50%; background: radial-gradient(circle at 38% 35%, #ffd0a0 0%, #ffb060 55%, #e07a20 100%); animation: floatUp 3s ease-in infinite; opacity: 0; }
 @keyframes floatUp { 0%{opacity:0;transform:translateY(0) rotate(0deg);} 10%{opacity:0.9;} 100%{opacity:0;transform:translateY(-100vh) rotate(540deg);} }
 
+/* Animations */
 @keyframes slideDown { from{opacity:0;transform:translateY(-16px);} to{opacity:1;transform:translateY(0);} }
 @keyframes shake { 0%,100%{transform:translateX(0);} 20%{transform:translateX(-8px);} 40%{transform:translateX(8px);} 60%{transform:translateX(-6px);} 80%{transform:translateX(6px);} }
 @keyframes scoreFlash { 0%{transform:scale(1);} 50%{transform:scale(1.35);} 100%{transform:scale(1);} }
 .slide-down  { animation: slideDown 0.3s ease; }
 .shake-it    { animation: shake 0.45s ease; }
 .score-flash { animation: scoreFlash 0.35s ease; }
+
+/* Gold trophy shimmer for championship */
+@keyframes shimmer { 0%,100%{opacity:1;} 50%{opacity:0.7;} }
+.trophy-shimmer { animation: shimmer 1.2s ease-in-out infinite; }
 </style>
 </head>
 <body>
 
-<!-- Watermark -->
 <div class="watermark">created and designed by <span class="ckb">CKB</span></div>
 
-<!-- Sound toggle — always visible top-right -->
 <button class="sound-btn" id="soundBtn">
   <span class="sound-icon" id="soundIcon">🔊</span>
   <span id="soundLabel">SOUND ON</span>
 </button>
 
-<!-- On Fire popup -->
 <div class="fire-popup" id="firePopup">
   <div class="fire-emoji">🔥🔥🔥</div>
   <div class="fire-text">You're on Fire!</div>
   <div class="fire-sub">4 in a row!</div>
 </div>
 
-<!-- ═══ HOME ═══ -->
+<!-- ═══════════ HOME ═══════════ -->
 <div class="screen active" id="home">
   <div class="court-bg">
     <div class="court-markings">
@@ -283,15 +285,50 @@ html, body { height: 100%; overflow: hidden; font-family: 'Barlow Condensed', sa
         <path d="M52,26 Q60,21 68,26 M52,34 Q60,39 68,34 M60,20 L60,40 M52,22 Q50,30 52,38" fill="none" stroke="rgba(0,0,0,0.28)" stroke-width="1.2"/>
       </svg>
     </div>
+
     <div class="main-title"><span>To</span> The<br>Hoop</div>
     <div class="subtitle">🏀 Multiplication Challenge</div>
-    <div class="pick-label">Pick your number</div>
-    <div class="bb-grid" id="bbGrid"></div>
+
+    <div class="mode-label">Select Your Mode</div>
+
+    <div class="mode-cards">
+      <!-- Practice -->
+      <div class="mode-card" id="modePractice" data-mode="practice">
+        <div class="mode-icon">🎯</div>
+        <div class="mode-info">
+          <div class="mode-name">Practice <span class="mode-badge">MODE 1</span></div>
+          <div class="mode-desc">Pick any number 0–20 and drill its times tables up to ×12. Great for targeted practice on a number you want to master.</div>
+        </div>
+      </div>
+      <!-- Pick Up Game -->
+      <div class="mode-card" id="modePickup" data-mode="pickup">
+        <div class="mode-icon">🎲</div>
+        <div class="mode-info">
+          <div class="mode-name">Pick Up Game <span class="mode-badge">MODE 2</span></div>
+          <div class="mode-desc">We randomly pick a number for you — then test you on its times tables. You never know what you'll get. Street ball rules!</div>
+        </div>
+      </div>
+      <!-- Championship -->
+      <div class="mode-card" id="modeChamp" data-mode="championship">
+        <div class="mode-icon">🏆</div>
+        <div class="mode-info">
+          <div class="mode-name">Championship <span class="mode-badge">MODE 3</span></div>
+          <div class="mode-desc">Go through every number 0–20 in random order — 3 questions each. 63 total questions. Can you go all the way?</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Practice number picker (only visible in practice mode) -->
+    <div class="practice-section" id="practiceSection">
+      <div class="pick-label">Pick your number</div>
+      <div class="bb-grid" id="bbGrid"></div>
+    </div>
+
     <button class="start-btn" id="startBtn">Tip Off</button>
   </div>
 </div>
 
-<!-- ═══ GAME ═══ -->
+<!-- ═══════════ GAME ═══════════ -->
 <div class="screen" id="game">
   <div class="court-bg">
     <div class="court-markings">
@@ -318,12 +355,12 @@ html, body { height: 100%; overflow: hidden; font-family: 'Barlow Condensed', sa
         <path d="M37,30 L40,52 M46,30 L47,52 M54,30 L54,52 M66,30 L66,52 M74,30 L73,52 M80,30 L77,52 M38,40 Q60,44 82,40 M37,34 Q60,38 83,34 M39,47 Q60,50 81,47" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1"/>
       </svg>
     </div>
-
-    <!-- 75% panel -->
+    <div class="mode-indicator" id="modeIndicator">🎯 <span class="mi-accent">PRACTICE</span></div>
     <div class="game-panel">
       <div class="question-card" id="questionCard">
         <div class="q-label" id="qLabel">QUESTION 1</div>
         <div class="question-eq" id="questionEq"></div>
+        <div class="champ-progress" id="champProgress"></div>
       </div>
       <div class="answer-grid" id="answerGrid"></div>
       <div class="try-again-box" id="tryAgainBox">
@@ -337,6 +374,7 @@ html, body { height: 100%; overflow: hidden; font-family: 'Barlow Condensed', sa
         <div class="scoreboard-inner">
           <div class="sb-header">
             <div class="sb-logo">🏀 TO THE HOOP</div>
+            <div class="sb-mode-tag" id="sbModeTag">PRACTICE</div>
             <div class="sb-live">LIVE</div>
           </div>
           <div class="sb-teams">
@@ -361,14 +399,13 @@ html, body { height: 100%; overflow: hidden; font-family: 'Barlow Condensed', sa
         </div>
       </div>
     </div>
-
     <button class="go-home-btn" id="goHomeBtn">Tip Off — Return Home</button>
   </div>
 </div>
 
-<!-- ═══ WIN ═══ -->
+<!-- ═══════════ WIN / RESULT ═══════════ -->
 <div class="screen" id="win">
-  <div class="court-bg" style="filter:brightness(0.58)">
+  <div class="court-bg" style="filter:brightness(0.55)">
     <div class="court-markings">
       <svg viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <rect x="20" y="20" width="360" height="660" rx="4" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
@@ -390,9 +427,9 @@ html, body { height: 100%; overflow: hidden; font-family: 'Barlow Condensed', sa
         <path d="M52,26 Q60,21 68,26 M52,34 Q60,39 68,34 M60,20 L60,40" fill="none" stroke="rgba(0,0,0,0.28)" stroke-width="1.2"/>
       </svg>
     </div>
-    <div class="win-title">GAME<br>OVER!</div>
-    <div class="win-sub">You hit 10 buckets! Championship form! 🏆</div>
-    <div class="win-final-score">
+    <div class="win-title" id="winTitle">GAME OVER!</div>
+    <div class="win-sub" id="winSub">You hit 10 buckets! Championship form! 🏆</div>
+    <div class="win-final-score" id="winFinalScore">
       <div class="wfs-label">Final Score</div>
       <div class="wfs-nums">
         <span class="wfs-correct" id="winCorrect">10</span>
@@ -400,291 +437,175 @@ html, body { height: 100%; overflow: hidden; font-family: 'Barlow Condensed', sa
         <span class="wfs-wrong" id="winWrong">0</span>
       </div>
     </div>
+    <!-- Championship per-number breakdown -->
+    <div class="champ-result-scroll" id="champResultScroll" style="display:none">
+      <div class="champ-num-results" id="champNumResults"></div>
+    </div>
     <button class="again-btn" id="againBtn">🏀 Play Again</button>
   </div>
 </div>
 
 <script>
-// ════════════════════════════════════════
-//  WEB AUDIO ENGINE
-// ════════════════════════════════════════
+// ══════════════════════════════════
+//  AUDIO
+// ══════════════════════════════════
 let audioCtx = null;
 let soundOn  = true;
-let bgLoopHandle = null;
-let bgLoopRunning = false;
 
 function getCtx() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   return audioCtx;
 }
-
-// ── Master gain (for mute) ──
 function getMasterGain() {
   const ctx = getCtx();
-  if (!getMasterGain._node) {
-    getMasterGain._node = ctx.createGain();
-    getMasterGain._node.connect(ctx.destination);
-  }
-  return getMasterGain._node;
+  if (!getMasterGain._g) { getMasterGain._g = ctx.createGain(); getMasterGain._g.connect(ctx.destination); }
+  return getMasterGain._g;
 }
+function setMute(m) { getMasterGain().gain.setTargetAtTime(m ? 0 : 1, getCtx().currentTime, 0.05); }
 
-function setMute(muted) {
-  getMasterGain().gain.setTargetAtTime(muted ? 0 : 1, getCtx().currentTime, 0.05);
-}
-
-// ── Utility: play a tone ──
-function playTone(freq, type, startTime, duration, gainVal, ctx, dest) {
-  const osc  = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.type = type;
-  osc.frequency.setValueAtTime(freq, startTime);
-  gain.gain.setValueAtTime(gainVal, startTime);
-  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-  osc.connect(gain);
-  gain.connect(dest);
-  osc.start(startTime);
-  osc.stop(startTime + duration + 0.05);
-}
-
-// ── SWOOSH sound (correct answer) ──
 function playSwoosh() {
   if (!soundOn) return;
-  const ctx  = getCtx();
-  const dest = getMasterGain();
-  const now  = ctx.currentTime;
-
-  // White noise burst
-  const bufLen = ctx.sampleRate * 0.18;
-  const buf    = ctx.createBuffer(1, bufLen, ctx.sampleRate);
-  const data   = buf.getChannelData(0);
-  for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1);
-
-  const noise  = ctx.createBufferSource();
-  noise.buffer = buf;
-  const nGain  = ctx.createGain();
-  const bpf    = ctx.createBiquadFilter();
-  bpf.type            = 'bandpass';
-  bpf.frequency.value = 3200;
-  bpf.Q.value         = 0.8;
-  nGain.gain.setValueAtTime(0.55, now);
-  nGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-  noise.connect(bpf);
-  bpf.connect(nGain);
-  nGain.connect(dest);
-  noise.start(now);
-
-  // Rising whistle
-  const osc  = ctx.createOscillator();
-  const oGain = ctx.createGain();
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(700, now);
-  osc.frequency.exponentialRampToValueAtTime(1400, now + 0.14);
-  oGain.gain.setValueAtTime(0.18, now);
-  oGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-  osc.connect(oGain);
-  oGain.connect(dest);
-  osc.start(now);
-  osc.stop(now + 0.2);
+  const ctx = getCtx(), dest = getMasterGain(), now = ctx.currentTime;
+  const bufLen = ctx.sampleRate * 0.18, buf = ctx.createBuffer(1, bufLen, ctx.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < bufLen; i++) d[i] = Math.random() * 2 - 1;
+  const noise = ctx.createBufferSource(); noise.buffer = buf;
+  const nG = ctx.createGain(), bpf = ctx.createBiquadFilter();
+  bpf.type = 'bandpass'; bpf.frequency.value = 3200; bpf.Q.value = 0.8;
+  nG.gain.setValueAtTime(0.55, now); nG.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+  noise.connect(bpf); bpf.connect(nG); nG.connect(dest); noise.start(now);
+  const osc = ctx.createOscillator(), oG = ctx.createGain();
+  osc.type = 'sine'; osc.frequency.setValueAtTime(700, now); osc.frequency.exponentialRampToValueAtTime(1400, now + 0.14);
+  oG.gain.setValueAtTime(0.18, now); oG.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+  osc.connect(oG); oG.connect(dest); osc.start(now); osc.stop(now + 0.22);
 }
 
-// ── NBA-STYLE BACKGROUND THEME ──
-// Synthesized anthem: grand brass-like chords + melody inspired by big-arena sports feels
-const THEME_NOTES = [
-  // [freq, duration, gainMult, type]  — melody line
-  // Bar 1 — fanfare opener
-  [523.25, 0.18, 1.0, 'square'],   // C5
-  [523.25, 0.18, 0.9, 'square'],
-  [783.99, 0.36, 1.2, 'square'],   // G5
-  [698.46, 0.36, 1.0, 'square'],   // F5
-  [659.25, 0.36, 1.1, 'square'],   // E5
-  [587.33, 0.36, 1.0, 'square'],   // D5
-  [523.25, 0.72, 1.3, 'square'],   // C5 hold
-  // Bar 2 — build
-  [392.00, 0.18, 0.9, 'square'],   // G4
-  [392.00, 0.18, 0.8, 'square'],
-  [523.25, 0.36, 1.0, 'square'],   // C5
-  [587.33, 0.36, 1.0, 'square'],   // D5
-  [659.25, 0.36, 1.1, 'square'],   // E5
-  [698.46, 0.36, 1.0, 'square'],   // F5
-  [783.99, 0.72, 1.3, 'square'],   // G5 hold
-  // Bar 3 — peak
-  [880.00, 0.36, 1.2, 'square'],   // A5
-  [783.99, 0.36, 1.0, 'square'],   // G5
-  [698.46, 0.36, 1.0, 'square'],   // F5
-  [659.25, 0.36, 1.1, 'square'],   // E5
-  [587.33, 0.72, 1.2, 'square'],   // D5 hold
-  [523.25, 0.72, 1.3, 'square'],   // C5 hold
-  // Bar 4 — resolve
-  [392.00, 0.36, 1.0, 'square'],   // G4
-  [440.00, 0.36, 0.9, 'square'],   // A4
-  [493.88, 0.36, 1.0, 'square'],   // B4
-  [523.25, 1.10, 1.4, 'square'],   // C5 final
-];
-
-// Chord bass accompaniment at same time offsets (grouped into bars)
-const BASS_CHORDS = [
-  // [freq, startOffset, duration]
-  [130.81, 0,    1.5],   // C2 chord
-  [164.81, 1.5,  1.5],   // E2
-  [196.00, 3.0,  1.5],   // G2
-  [130.81, 4.5,  1.5],   // C2
-  [164.81, 6.0,  1.5],   // E2
-  [196.00, 7.5,  1.5],   // G2
-  [164.81, 9.0,  1.5],   // E2
-  [130.81, 10.5, 2.0],   // C2 final
-];
-
-let themeScheduled = false;
-
-function scheduleTheme(startTime) {
+function playTone(freq, type, t, dur, vol, ctx, dest) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.05);
+}
+function playVictory() {
   if (!soundOn) return;
-  const ctx  = getCtx();
-  const dest = getMasterGain();
-  let t = startTime;
-
-  // Schedule melody
-  for (const [freq, dur, gm, type] of THEME_NOTES) {
-    const osc  = ctx.createOscillator();
-    const gain = ctx.createGain();
-    const filt = ctx.createBiquadFilter();
-    filt.type            = 'lowpass';
-    filt.frequency.value = 2200;
-
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, t);
-    // slight detune for warmth
-    osc.detune.setValueAtTime(6, t);
-
-    const vol = 0.09 * gm;
-    gain.gain.setValueAtTime(vol, t);
-    gain.gain.setValueAtTime(vol, t + dur * 0.8);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.04);
-
-    osc.connect(filt);
-    filt.connect(gain);
-    gain.connect(dest);
-    osc.start(t);
-    osc.stop(t + dur + 0.08);
-
-    t += dur;
-  }
-
-  // Schedule bass
-  const barStart = startTime;
-  for (const [freq, offset, dur] of BASS_CHORDS) {
-    const osc  = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(freq, barStart + offset);
-    gain.gain.setValueAtTime(0.07, barStart + offset);
-    gain.gain.exponentialRampToValueAtTime(0.0001, barStart + offset + dur);
-    osc.connect(gain);
-    gain.connect(dest);
-    osc.start(barStart + offset);
-    osc.stop(barStart + offset + dur + 0.06);
-  }
-
-  return t; // returns end time
+  const ctx = getCtx(), dest = getMasterGain(), now = ctx.currentTime;
+  [[523.25,0.1],[659.25,0.1],[783.99,0.1],[1046.5,0.32],[880,0.14],[1046.5,0.48]].reduce((t,[f,d])=>{playTone(f,'square',t,d,0.12,ctx,dest);return t+d;},now);
 }
 
-// Total theme duration
-const THEME_DURATION = THEME_NOTES.reduce((s,[,d])=>s+d, 0);
-const THEME_GAP = 2.2; // pause between loops
-
-function startBgMusic() {
-  if (bgLoopRunning) return;
-  bgLoopRunning = true;
-  loopTheme();
-}
-
-function loopTheme() {
-  if (!bgLoopRunning) return;
-  const ctx  = getCtx();
-  const now  = ctx.currentTime;
-  scheduleTheme(now);
-  bgLoopHandle = setTimeout(loopTheme, (THEME_DURATION + THEME_GAP) * 1000);
-}
-
-function stopBgMusic() {
-  bgLoopRunning = false;
-  if (bgLoopHandle) { clearTimeout(bgLoopHandle); bgLoopHandle = null; }
-}
-
-// ════════════════════════════════════════
-//  SOUND TOGGLE BUTTON
-// ════════════════════════════════════════
 const soundBtn   = document.getElementById('soundBtn');
 const soundIcon  = document.getElementById('soundIcon');
 const soundLabel = document.getElementById('soundLabel');
-
 soundBtn.addEventListener('click', () => {
-  // First click also resumes AudioContext (browser policy)
   if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
   soundOn = !soundOn;
   setMute(!soundOn);
   soundIcon.textContent  = soundOn ? '🔊' : '🔇';
   soundLabel.textContent = soundOn ? 'SOUND ON' : 'SOUND OFF';
   soundBtn.classList.toggle('muted', !soundOn);
-  if (soundOn && !bgLoopRunning) startBgMusic();
 });
+function kickAudio() {
+  getCtx();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
 
-// ════════════════════════════════════════
-//  GAME STATE
-// ════════════════════════════════════════
-let selectedNum = null, score = 0, wrongs = 0, streak = 0;
-let currentAnswer = 0, currentMultiplier = 0;
-let canAnswer = true, usedMultipliers = [], questionNum = 0;
+// ══════════════════════════════════
+//  STATE
+// ══════════════════════════════════
+let gameMode    = null;   // 'practice' | 'pickup' | 'championship'
+let selectedNum = null;   // practice only
+let score  = 0, wrongs = 0, streak = 0;
+let currentAnswer = 0, currentMultiplier = 0, canAnswer = true;
+let usedMultipliers = [], questionNum = 0;
 
-const homeScreen   = document.getElementById('home');
-const gameScreen   = document.getElementById('game');
-const winScreen    = document.getElementById('win');
-const startBtn     = document.getElementById('startBtn');
-const againBtn     = document.getElementById('againBtn');
-const goHomeBtn    = document.getElementById('goHomeBtn');
-const bbGrid       = document.getElementById('bbGrid');
-const questionCard = document.getElementById('questionCard');
-const questionEq   = document.getElementById('questionEq');
-const qLabel       = document.getElementById('qLabel');
-const answerGrid   = document.getElementById('answerGrid');
-const tryAgainBox  = document.getElementById('tryAgainBox');
-const tapYes       = document.getElementById('tapYes');
-const tapNo        = document.getElementById('tapNo');
-const sbCorrect    = document.getElementById('sbCorrect');
-const sbWrong      = document.getElementById('sbWrong');
-const winCorrect   = document.getElementById('winCorrect');
-const winWrong     = document.getElementById('winWrong');
-const firePopup    = document.getElementById('firePopup');
+// Championship specific
+let champNumbers    = [];   // shuffled 0-20
+let champNumIndex   = 0;    // current number index
+let champQinNumber  = 0;    // questions asked for current number (0..2)
+let champNumWrongs  = {};   // { num: wrongCount }
+let champNumDone    = {};   // per-number tracking for breakdown
+
+const CHAMP_QUESTIONS_PER_NUM = 3;
+const CHAMP_TOTAL = 21 * CHAMP_QUESTIONS_PER_NUM; // 63
+
+// Practice / pickup
+const PRACTICE_TOTAL = 10;
+
+// ══════════════════════════════════
+//  DOM REFS
+// ══════════════════════════════════
+const homeScreen    = document.getElementById('home');
+const gameScreen    = document.getElementById('game');
+const winScreen     = document.getElementById('win');
+const startBtn      = document.getElementById('startBtn');
+const againBtn      = document.getElementById('againBtn');
+const goHomeBtn     = document.getElementById('goHomeBtn');
+const bbGrid        = document.getElementById('bbGrid');
+const practiceSection = document.getElementById('practiceSection');
+const questionCard  = document.getElementById('questionCard');
+const questionEq    = document.getElementById('questionEq');
+const qLabel        = document.getElementById('qLabel');
+const answerGrid    = document.getElementById('answerGrid');
+const tryAgainBox   = document.getElementById('tryAgainBox');
+const tapYes        = document.getElementById('tapYes');
+const tapNo         = document.getElementById('tapNo');
+const sbCorrect     = document.getElementById('sbCorrect');
+const sbWrong       = document.getElementById('sbWrong');
+const modeIndicator = document.getElementById('modeIndicator');
+const sbModeTag     = document.getElementById('sbModeTag');
+const champProgress = document.getElementById('champProgress');
+const winTitle      = document.getElementById('winTitle');
+const winSub        = document.getElementById('winSub');
+const winFinalScore = document.getElementById('winFinalScore');
+const winCorrect    = document.getElementById('winCorrect');
+const winWrong      = document.getElementById('winWrong');
+const champResultScroll = document.getElementById('champResultScroll');
+const champNumResults   = document.getElementById('champNumResults');
+const firePopup     = document.getElementById('firePopup');
+
+// ══════════════════════════════════
+//  MODE CARDS
+// ══════════════════════════════════
+document.querySelectorAll('.mode-card').forEach(card => {
+  card.addEventListener('click', () => {
+    kickAudio();
+    document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    gameMode = card.dataset.mode;
+
+    // Show/hide practice grid
+    if (gameMode === 'practice') {
+      practiceSection.classList.add('visible');
+      selectedNum = null;
+      document.querySelectorAll('.bb-btn').forEach(b => b.classList.remove('selected'));
+      startBtn.classList.remove('ready');
+    } else {
+      practiceSection.classList.remove('visible');
+      selectedNum = null;
+      startBtn.classList.add('ready');
+    }
+  });
+});
 
 // ── Basketball SVG ──
 function makeBballSVG() {
   const id = 'g' + Math.random().toString(36).slice(2, 9);
   return `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <radialGradient id="${id}" cx="37%" cy="31%" r="66%">
-        <stop offset="0%"   stop-color="#ffddb0"/>
-        <stop offset="55%"  stop-color="#ffb870"/>
-        <stop offset="100%" stop-color="#e07820"/>
-      </radialGradient>
-    </defs>
+    <defs><radialGradient id="${id}" cx="37%" cy="31%" r="66%">
+      <stop offset="0%" stop-color="#ffddb0"/>
+      <stop offset="55%" stop-color="#ffb870"/>
+      <stop offset="100%" stop-color="#e07820"/>
+    </radialGradient></defs>
     <circle cx="30" cy="30" r="28" fill="url(#${id})" stroke="rgba(0,0,0,0.11)" stroke-width="1"/>
     <path d="M8,22 Q30,16 52,22 M8,38 Q30,44 52,38 M30,2 L30,58 M10,10 Q16,30 10,50 M50,10 Q44,30 50,50"
           fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="1.7" stroke-linecap="round"/>
-    <circle cx="30" cy="30" r="28" fill="none" stroke="rgba(0,0,0,0.09)" stroke-width="1"/>
   </svg>`;
 }
-
-// ── Build ball grid ──
 for (let i = 0; i <= 20; i++) {
   const btn = document.createElement('button');
   btn.className = 'bb-btn';
   btn.innerHTML = makeBballSVG();
-  const span = document.createElement('span');
-  span.className = 'bb-num';
-  span.textContent = i;
-  btn.appendChild(span);
+  const sp = document.createElement('span'); sp.className = 'bb-num'; sp.textContent = i;
+  btn.appendChild(sp);
   btn.addEventListener('click', () => {
-    // Kick off audio on first interaction
-    kickAudio();
     document.querySelectorAll('.bb-btn').forEach(b => b.classList.remove('selected'));
     btn.classList.add('selected');
     selectedNum = i;
@@ -693,56 +614,120 @@ for (let i = 0; i <= 20; i++) {
   bbGrid.appendChild(btn);
 }
 
-function kickAudio() {
-  if (!audioCtx) { getCtx(); }
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-  if (!bgLoopRunning && soundOn) startBgMusic();
-}
-
-// ── Screens ──
+// ══════════════════════════════════
+//  SCREENS
+// ══════════════════════════════════
 function showScreen(s) {
   [homeScreen, gameScreen, winScreen].forEach(x => x.classList.remove('active'));
   s.classList.add('active');
 }
 
 function goHome() {
-  questionNum = 0;
+  gameMode = null; selectedNum = null; questionNum = 0;
+  document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('selected'));
   document.querySelectorAll('.bb-btn').forEach(b => b.classList.remove('selected'));
-  selectedNum = null;
+  practiceSection.classList.remove('visible');
   startBtn.classList.remove('ready');
   showScreen(homeScreen);
 }
-
-startBtn.addEventListener('click', () => {
-  if (selectedNum !== null) { kickAudio(); startGame(); }
-});
+startBtn.addEventListener('click', () => { if (startBtn.classList.contains('ready')) startGame(); });
 goHomeBtn.addEventListener('click', goHome);
 againBtn.addEventListener('click', goHome);
 
-// ── Game ──
+// ══════════════════════════════════
+//  GAME START
+// ══════════════════════════════════
 function startGame() {
-  score = 0; wrongs = 0; streak = 0;
-  usedMultipliers = []; questionNum = 0;
-  sbCorrect.textContent = 0;
-  sbWrong.textContent   = 0;
+  kickAudio();
+  score = 0; wrongs = 0; streak = 0; questionNum = 0;
+  usedMultipliers = [];
+  sbCorrect.textContent = 0; sbWrong.textContent = 0;
   tryAgainBox.classList.remove('visible');
+  champProgress.innerHTML = '';
+  champResultScroll.style.display = 'none';
+
+  if (gameMode === 'pickup') {
+    selectedNum = Math.floor(Math.random() * 21);
+  }
+  if (gameMode === 'championship') {
+    // Shuffle 0-20
+    champNumbers = Array.from({length:21},(_,i)=>i).sort(()=>Math.random()-0.5);
+    champNumIndex = 0; champQinNumber = 0;
+    champNumWrongs = {}; champNumDone = {};
+    champNumbers.forEach(n => { champNumWrongs[n] = 0; champNumDone[n] = []; });
+    selectedNum = champNumbers[0];
+    buildChampDots();
+  }
+
+  updateModeUI();
   showScreen(gameScreen);
   nextQuestion();
 }
 
+function updateModeUI() {
+  const labels = { practice:'🎯 PRACTICE', pickup:'🎲 PICK UP GAME', championship:'🏆 CHAMPIONSHIP' };
+  const tags   = { practice:'PRACTICE', pickup:'PICK UP', championship:'CHAMP' };
+  modeIndicator.innerHTML = labels[gameMode] || '';
+  sbModeTag.textContent   = tags[gameMode] || '';
+  if (gameMode === 'pickup') {
+    modeIndicator.innerHTML = `🎲 PICK UP GAME &nbsp;|&nbsp; <span class="mi-accent">YOUR NUMBER: ${selectedNum}</span>`;
+  }
+}
+
+// Championship dot tracker
+function buildChampDots() {
+  champProgress.innerHTML = '';
+  const total = champNumbers.length * CHAMP_QUESTIONS_PER_NUM;
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'cp-dot';
+    dot.id = `dot${i}`;
+    champProgress.appendChild(dot);
+  }
+}
+function updateDot(idx, state) {
+  const dot = document.getElementById(`dot${idx}`);
+  if (dot) { dot.classList.remove('active','done-right','done-wrong'); dot.classList.add(state); }
+}
+
+// ══════════════════════════════════
+//  QUESTION LOGIC
+// ══════════════════════════════════
 function nextQuestion() {
+  // Championship: advance number if needed
+  if (gameMode === 'championship') {
+    if (champQinNumber >= CHAMP_QUESTIONS_PER_NUM) {
+      champNumIndex++;
+      if (champNumIndex >= champNumbers.length) { showWin(); return; }
+      champQinNumber = 0;
+      usedMultipliers = [];
+      selectedNum = champNumbers[champNumIndex];
+    }
+  }
+
   questionNum++;
   canAnswer = true;
   tryAgainBox.classList.remove('visible');
   answerGrid.querySelectorAll('.ans-btn').forEach(b => { b.disabled = false; b.classList.remove('correct','wrong'); });
 
+  // Pick multiplier (0-12, avoid repeats within current number's set)
   let pool = Array.from({length:13},(_,i)=>i).filter(i => !usedMultipliers.includes(i));
   if (pool.length === 0) { usedMultipliers = []; pool = Array.from({length:13},(_,i)=>i); }
   currentMultiplier = pool[Math.floor(Math.random() * pool.length)];
   usedMultipliers.push(currentMultiplier);
   currentAnswer = selectedNum * currentMultiplier;
 
-  qLabel.textContent = `QUESTION ${questionNum}`;
+  // Label
+  if (gameMode === 'championship') {
+    const totalDone = champNumIndex * CHAMP_QUESTIONS_PER_NUM + champQinNumber;
+    qLabel.textContent = `NUMBER ${selectedNum}  ·  Q${champQinNumber+1}/3  ·  ${totalDone+1}/${CHAMP_TOTAL}`;
+    // Mark dot as active
+    const dotIdx = champNumIndex * CHAMP_QUESTIONS_PER_NUM + champQinNumber;
+    updateDot(dotIdx, 'active');
+  } else {
+    qLabel.textContent = `QUESTION ${questionNum}`;
+  }
+
   questionEq.innerHTML = `<span class="q-num">${selectedNum}</span><span class="q-mult"> × </span><span class="q-unknown">${currentMultiplier}</span><span class="q-mult"> = ?</span>`;
 
   questionCard.classList.remove('slide-down');
@@ -756,8 +741,7 @@ function buildAnswers(correct) {
   answerGrid.innerHTML = '';
   genChoices(correct).forEach(val => {
     const btn = document.createElement('button');
-    btn.className = 'ans-btn';
-    btn.textContent = val;
+    btn.className = 'ans-btn'; btn.textContent = val;
     btn.addEventListener('click', () => checkAnswer(val, btn));
     answerGrid.appendChild(btn);
   });
@@ -774,9 +758,12 @@ function genChoices(correct) {
     if (c >= 0) set.add(c);
   }
   while (set.size < 4) set.add(correct + set.size);
-  return [...set].sort(() => Math.random() - 0.5);
+  return [...set].sort(()=>Math.random()-0.5);
 }
 
+// ══════════════════════════════════
+//  ANSWER CHECK
+// ══════════════════════════════════
 function checkAnswer(val, btn) {
   if (!canAnswer) return;
   canAnswer = false;
@@ -784,87 +771,141 @@ function checkAnswer(val, btn) {
 
   if (val === currentAnswer) {
     btn.classList.add('correct');
-    score++;
-    streak++;
+    score++; streak++;
     flashScore(sbCorrect, score);
     playSwoosh();
-
     if (streak % 4 === 0) showFire();
 
-    if (score >= 10) setTimeout(showWin, 900);
-    else             setTimeout(nextQuestion, 800);
+    if (gameMode === 'championship') {
+      const dotIdx = champNumIndex * CHAMP_QUESTIONS_PER_NUM + champQinNumber;
+      updateDot(dotIdx, 'done-right');
+      champNumDone[selectedNum].push(true);
+      champQinNumber++;
+      // check if all done
+      const totalAnswered = champNumIndex * CHAMP_QUESTIONS_PER_NUM + champQinNumber;
+      if (champNumIndex >= champNumbers.length - 1 && champQinNumber >= CHAMP_QUESTIONS_PER_NUM) {
+        setTimeout(showWin, 900);
+      } else {
+        setTimeout(nextQuestion, 800);
+      }
+    } else {
+      // practice / pickup: 10 correct = win
+      if (score >= PRACTICE_TOTAL) setTimeout(showWin, 900);
+      else                          setTimeout(nextQuestion, 800);
+    }
   } else {
     btn.classList.add('wrong');
-    streak = 0;
-    wrongs++;
+    streak = 0; wrongs++;
     flashScore(sbWrong, wrongs);
     questionCard.classList.add('shake-it');
     setTimeout(() => questionCard.classList.remove('shake-it'), 500);
+
+    if (gameMode === 'championship') {
+      const dotIdx = champNumIndex * CHAMP_QUESTIONS_PER_NUM + champQinNumber;
+      updateDot(dotIdx, 'done-wrong');
+      champNumWrongs[selectedNum]++;
+      champNumDone[selectedNum].push(false);
+      champQinNumber++;
+    }
+
     tryAgainBox.classList.add('visible');
   }
 }
 
 function flashScore(el, val) {
   el.textContent = val;
-  el.classList.remove('score-flash');
-  void el.offsetWidth;
+  el.classList.remove('score-flash'); void el.offsetWidth;
   el.classList.add('score-flash');
-  setTimeout(() => el.classList.remove('score-flash'), 400);
+  setTimeout(()=>el.classList.remove('score-flash'), 400);
 }
 
 let fireTimer = null;
 function showFire() {
   firePopup.classList.add('show');
   if (fireTimer) clearTimeout(fireTimer);
-  fireTimer = setTimeout(() => firePopup.classList.remove('show'), 2400);
+  fireTimer = setTimeout(()=>firePopup.classList.remove('show'), 2400);
 }
 
 tapYes.addEventListener('click', () => {
   canAnswer = true;
   tryAgainBox.classList.remove('visible');
-  answerGrid.querySelectorAll('.ans-btn').forEach(b => { b.disabled = false; b.classList.remove('correct','wrong'); });
+  answerGrid.querySelectorAll('.ans-btn').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');});
   buildAnswers(currentAnswer);
 });
-tapNo.addEventListener('click', nextQuestion);
+tapNo.addEventListener('click', () => {
+  // In championship, wrong was already counted and champQinNumber incremented — just move on
+  nextQuestion();
+});
 
-// ── Win ──
+// ══════════════════════════════════
+//  WIN / RESULT
+// ══════════════════════════════════
 function showWin() {
   winCorrect.textContent = score;
   winWrong.textContent   = wrongs;
-  showScreen(winScreen);
-  spawnBalls();
-  // play victory fanfare
-  playVictory();
-}
+  winFinalScore.classList.remove('champ-border');
+  champResultScroll.style.display = 'none';
 
-function playVictory() {
-  if (!soundOn) return;
-  const ctx  = getCtx();
-  const dest = getMasterGain();
-  const now  = ctx.currentTime;
-  const melody = [
-    [523.25, 0.1], [659.25, 0.1], [783.99, 0.1],
-    [1046.5, 0.3], [880.00, 0.15], [1046.5, 0.45]
-  ];
-  let t = now;
-  for (const [f, d] of melody) {
-    playTone(f, 'square', t, d, 0.12, ctx, dest);
-    t += d;
+  if (gameMode === 'championship') {
+    // Count numbers with any wrong
+    const numbersWithMistakes = Object.values(champNumWrongs).filter(w => w > 0).length;
+    const allPerfect = numbersWithMistakes === 0;
+    const tooManyMisses = wrongs >= 2;
+
+    if (allPerfect) {
+      winTitle.className = 'win-title champ';
+      winTitle.textContent = '🏆 CHAMPIONSHIP FORM!';
+      winSub.textContent   = 'Perfect run — you went through all 21 numbers without missing a single shot. You're a legend!';
+      winFinalScore.classList.add('champ-border');
+      spawnBalls(); playVictory();
+    } else if (tooManyMisses) {
+      winTitle.className = 'win-title back-to-court';
+      winTitle.textContent = '🏃 HEAD BACK TO THE COURTS!';
+      winSub.textContent   = 'You missed 2 or more — keep practicing and come back stronger!';
+    } else {
+      winTitle.className = 'win-title practice-done';
+      winTitle.textContent = 'GAME OVER!';
+      winSub.textContent   = 'Good run! A few slips but you held your own. Keep grinding!';
+      spawnBalls();
+    }
+
+    // Show per-number breakdown
+    champResultScroll.style.display = 'block';
+    champNumResults.innerHTML = '';
+    champNumbers.forEach(n => {
+      const w = champNumWrongs[n] || 0;
+      const chip = document.createElement('div');
+      chip.className = `cnr-chip ${w === 0 ? 'perfect' : 'missed'}`;
+      chip.textContent = `×${n}  ${w === 0 ? '✓' : `${w} miss`}`;
+      champNumResults.appendChild(chip);
+    });
+
+  } else {
+    // Practice / Pickup
+    if (wrongs >= 2) {
+      winTitle.className   = 'win-title back-to-court';
+      winTitle.textContent = '🏃 HEAD BACK TO THE COURTS!';
+      winSub.textContent   = 'You missed 2 or more — keep practicing and you\'ll get there!';
+    } else {
+      winTitle.className   = 'win-title champ';
+      winTitle.textContent = '🏆 CHAMPIONSHIP FORM!';
+      winSub.textContent   = 'You nailed it with barely a miss — that\'s elite! 🔥';
+      winFinalScore.classList.add('champ-border');
+      spawnBalls(); playVictory();
+    }
   }
+
+  showScreen(winScreen);
 }
 
 function spawnBalls() {
   const wrap = document.getElementById('floatingBalls');
   wrap.innerHTML = '';
   for (let i = 0; i < 22; i++) {
-    const b = document.createElement('div');
-    b.className = 'float-ball';
-    b.style.left             = (Math.random()*100)+'%';
-    b.style.bottom           = (-Math.random()*20)+'%';
-    b.style.animationDelay   = (Math.random()*3)+'s';
-    b.style.animationDuration= (2+Math.random()*2)+'s';
-    const sz = (16+Math.random()*26)+'px';
-    b.style.width = b.style.height = sz;
+    const b = document.createElement('div'); b.className = 'float-ball';
+    b.style.left = (Math.random()*100)+'%'; b.style.bottom = (-Math.random()*20)+'%';
+    b.style.animationDelay = (Math.random()*3)+'s'; b.style.animationDuration = (2+Math.random()*2)+'s';
+    const sz = (16+Math.random()*26)+'px'; b.style.width = b.style.height = sz;
     wrap.appendChild(b);
   }
 }
